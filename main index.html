@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper By — Things that bring happiness</title>
+  <meta name="description" content="햇살 같은 하루와 작은 행복을 기록하는 디지털 문방구 Paper By (@paperby.__)" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #FAF7F2;
+      --bg-sub: #F2ECE3;
+      --bg-card: #FFFFFF;
+      --text-main: #2F2A26;
+      --text-sub: #7A7269;
+      --point-red: #C4684F;
+      --point-green: #6D7D6F;
+      --border: #E5DDD2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .serif {
+      font-family: 'Gowun Batang', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 상단 바 */
+    .top-bar {
+      background-color: var(--bg-sub);
+      color: var(--text-sub);
+      text-align: center;
+      font-size: 12px;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.02em;
+    }
+
+    .top-bar a {
+      color: var(--point-red);
+      font-weight: 500;
+    }
+
+    /* 헤더 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .nav {
+      display: flex;
+      gap: 26px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .nav a:hover {
+      color: var(--text-main);
+    }
+
+    /* 히어로 */
+    .hero {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 88px 24px 80px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--point-green);
+      background-color: var(--bg-sub);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.42;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--text-sub);
+      margin-bottom: 28px;
+      max-width: 480px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 14px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-dark {
+      background-color: var(--text-main);
+      color: #FFFFFF;
+      border: 1px solid var(--text-main);
+    }
+
+    .btn-dark:hover {
+      background-color: var(--point-red);
+      border-color: var(--point-red);
+    }
+
+    .btn-light {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-light:hover {
+      border-color: var(--text-main);
+    }
+
+    /* 우측 무드 카드 (사진 속 happiness 카드 느낌) */
+    .mood-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 32px 28px;
+      box-shadow: 0 12px 30px rgba(47, 42, 38, 0.04);
+    }
+
+    .mood-card .en-title {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+.mood-card .ko-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .happiness-list {
+      list-style: none;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .happiness-list li {
+      padding: 6px 0;
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .happiness-list .num {
+      color: var(--point-red);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .mood-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-sub);
+      text-align: right;
+    }
+
+    /* 섹션 공통 */
+    .section {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .section-band {
+      background-color: var(--bg-sub);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-tag {
+      display: block;
+      font-size: 12px;
+      color: var(--point-red);
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: 25px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    /* 상품 3열 그리드 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 24px;
+    }
+
+    .item-card {
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .item-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .thumb-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sub);
+      font-size: 13px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tag-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .item-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .item-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--point-red);
+    }
+
+    /* 협찬 & 제휴 */
+    .collab-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 40px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .collab-card h3 {
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .collab-card p {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chips span {
+      font-size: 12px;
+      background-color: var(--bg-sub);
+      color: var(--text-sub);
+      padding: 5px 10px;
+      border-radius: 3px;
+    }
+
+    /* 푸터 */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 44px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 56px;
+      }
+      .hero h1 {font-size: 28px;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 14px;
+      }
+      .collab-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .chips {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    햇살 같은 하루를 기록하는 문구 큐레이션 · <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank">@paperby.__</a>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand-logo serif">Paper By</a>
+      <nav class="nav">
+        <a href="#shop">문구 숍</a>
+        <a href="#mood">무드 노트</a>
+        <a href="#collab">협찬 문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="hero-eyebrow">SUNLIT STATIONERY &amp; DIGITAL NOTE</span>
+      <h1 class="serif">햇살이 스며드는 책상 위,<br>작은 행복을 기록하는 문방구</h1>
+      <p>크림빛 노트와 마스킹테이프, 손에 익는 펜과 디지털 서식까지. 번잡한 일상 속에서 마음을 차분히 정돈해 주는 문구들을 모았습니다.</p>
+      <div class="btn-row">
+        <a href="#shop" class="btn btn-dark">문구 둘러보기</a>
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="btn btn-light">인스타그램 @paperby.__</a>
+      </div>
+    </div>
+
+    <div class="mood-card">
+      <div class="en-title serif">Things that<br>bring happiness</div>
+      <div class="ko-sub">(행복을 부르는 것들)</div>
+      <ul class="happiness-list">
+        <li><span class="num">①</span><span>스트레스 없이 자란 보기</span></li>
+        <li><span class="num">②</span><span>바람에 마른 솜이불 덮고 이불밖으로 자기</span></li>
+        <li><span class="num">③</span><span>좋아하는 음식 좋아두고 먹었는 거 먹기</span></li>
+        <li><span class="num">④</span><span>좋아하는 사람과 시간 보내기</span></li>
+        <li><span class="num">⑤</span><span>심심할 때 읽고 싶은 책 골라보기</span></li>
+        <li><span class="num">⑥</span><span>여유로운 기분으로 산책하기</span></li>
+        <li><span class="num">⑦</span><span>따뜻한 차 한 잔의 온기</span></li>
+        <li><span class="num">⑧</span><span>마음에 쏙 드는 새 노트 펼치기</span></li>
+      </ul>
+      <div class="mood-footer serif">Paper By</div>
+    </div>
+  </section>
+
+  <div class="section-band" id="shop">
+    <section class="section">
+      <div class="section-head">
+        <span class="section-tag">CURATED ITEMS</span>
+        <h2 class="serif">오늘의 문구 큐레이션</h2>
+        <p>카드를 누르시면 인스타그램 또는 상품 안내 페이지로 이동합니다.</p>
+      </div>
+
+      <div class="grid-3">
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card">
+          <div class="thumb-box">
+            <span class="tag-pill">BEST</span>
+            <span>노트 · 마스킹테이프 사진 (1:1)</span>
+          </div>
+          <div class="item-title">크림 노트 &amp; 토마토 마스킹테이프 세트</div>
+          <div class="item-desc">햇살 톤의 담백한 기록 조합</div>
+          <div class="item-price">7,800원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card">
+          <div class="thumb-box">
+            <span class="tag-pill">DIGITAL</span>
+            <span>디지털 다이어리 미리보기 (1:1)</span>
+          </div>
+          <div class="item-title">행복 기록 만년형 디지털 노트</div>
+          <div class="item-desc">굿노트 · 태블릿 필기용 PDF 템플릿</div>
+          <div class="item-price">6,500원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card">
+          <div class="thumb-box">
+            <span class="tag-pill">CARD</span>
+            <span>행복 리스트 카드 사진 (1:1)</span>
+          </div>
+          <div class="item-title">Things That Bring Happiness 카드</div>
+          <div class="item-desc">책상 위에 세워두는 작은 기록 카드</div>
+          <div class="item-price">2,500원</div>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <section class="section" id="mood">
+    <div class="section-head">
+      <span class="section-tag">PACKAGING &amp; MOOD</span>
+      <h2 class="serif">열어보는 순간까지 다정한 포장</h2>
+      <p>자연광이 비치는 책상 위처럼 여백과 온도가 느껴지는 구성을 지향합니다.</p>
+    </div>
+
+<div class="grid-3">
+      <div class="item-card">
+        <div class="item-title serif">01. 자연광 무드 연출</div>
+        <div class="item-desc">과한 보정 대신 햇살과 그림자, 종이 질감이 살아있는 비주얼을 담습니다.</div>
+      </div>
+      <div class="item-card">
+        <div class="item-title serif">02. 실사용 중심 큐레이션</div>
+        <div class="item-desc">실제로 쓰고 기록하기 좋은 노트, 테이프, 펜, 디지털 양식을 선별합니다.</div>
+      </div>
+      <div class="item-card">
+        <div class="item-title serif">03. 아날로그와 디지털의 연결</div>
+        <div class="item-desc">종이 문구의 촉감과 태블릿 기록의 편리함을 함께 제안합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="collab" style="padding-top: 0;">
+    <div class="collab-card">
+      <div>
+        <span class="section-tag">COLLABORATION &amp; SPONSORSHIP</span>
+        <h3 class="serif">문구 브랜드 협찬 및 콘텐츠 제휴</h3>
+        <p>@paperby.__ 계정 감성에 어울리는 문구·기록·라이프스타일 제품의 협찬 및 릴스/피드 콘텐츠 제작 문의를 받습니다.</p>
+        <div class="chips">
+          <span>#문구협찬</span>
+          <span>#데스크테리어릴스</span>
+          <span>#노트·테이프리뷰</span>
+          <span>#디지털문방구</span>
+        </div>
+      </div>
+      <div>
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="btn btn-dark">인스타그램 DM 문의</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="serif" style="font-size: 16px; color: var(--text-main); margin-bottom: 6px;">Paper By</p>
+    <p>Instagram @paperby.__ · Digital &amp; Analog Stationery</p>
+  </footer>
+
+</body>
+</html>
