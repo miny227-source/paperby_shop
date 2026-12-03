@@ -707,27 +707,38 @@
     </div>
   </section>
 
-  <!-- 문구 컬렉션 & 기록 노트 -->
+ <!-- 문구 컬렉션 (노트 · 필기구 · 스티커 · 문구세트) -->
   <div class="section-band" id="collection">
     <section class="section">
       <div class="section-head">
         <span class="section-tag">CURATED ITEMS &amp; STATIONERY</span>
-        <h2 class="serif">문구 컬렉션 · 기록 노트</h2>
-        <p>상품을 종류별로 둘러보고, 목적에 맞는 기록 노트를 골라보세요.</p>
+        <h2 class="serif">문구 컬렉션</h2>
+        <p>노트, 필기구, 스티커, 문구세트를 둘러보고 사진 슬라이드로 디테일을 확인해 보세요.</p>
       </div>
 
       <div class="filter-tabs">
         <button class="filter-btn active" data-filter="all" onclick="filterItems('all')">전체 보기</button>
-        <button class="filter-btn" data-filter="note" onclick="filterItems('note')">기록 노트</button>
-        <button class="filter-btn" data-filter="memo" onclick="filterItems('memo')">메모패드·카드</button>
-        <button class="filter-btn" data-filter="digital" onclick="filterItems('digital')">디지털·소품</button>
+        <button class="filter-btn" data-filter="note" onclick="filterItems('note')">노트</button>
+        <button class="filter-btn" data-filter="pen" onclick="filterItems('pen')">필기구</button>
+        <button class="filter-btn" data-filter="sticker" onclick="filterItems('sticker')">스티커</button>
+        <button class="filter-btn" data-filter="set" onclick="filterItems('set')">문구세트</button>
       </div>
 
       <div class="grid-3" id="productGrid">
+        <!-- ================= 노트 (5개) ================= -->
         <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="note">
-          <div class="thumb-box">
-            <span class="tag-pill">기록 노트</span>
-            <img src="image/item-1.jpg" alt="좋아하는 것 수집 노트">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">노트</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/note-1-1.jpg" alt="좋아하는 것 수집 노트 앞면"></div>
+              <div class="slide"><img src="image/note-1-2.jpg" alt="좋아하는 것 수집 노트 내지"></div>
+              <div class="slide"><img src="image/note-1-3.jpg" alt="좋아하는 것 수집 노트 연출컷"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+            </div>
           </div>
           <div class="item-title">좋아하는 것 수집 노트</div>
           <div class="item-desc">취향과 행복한 순간을 차곡차곡 모으는 기록 노트</div>
@@ -735,23 +746,348 @@
         </a>
 
         <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="note">
-          <div class="thumb-box">
-            <span class="tag-pill">기록 노트</span>
-            <img src="image/item-2.jpg" alt="한 주 기록 노트">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">노트</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/note-2-1.jpg" alt="한 주 기록 노트 표지"></div>
+              <div class="slide"><img src="image/note-2-2.jpg" alt="한 주 기록 노트 주간 구성"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
           </div>
           <div class="item-title">한 주 기록 노트 (Weekly Log)</div>
           <div class="item-desc">일주일의 목표와 회고를 한눈에 정리하는 주간 노트</div>
           <div class="item-price">6,500원</div>
         </a>
 
-        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="memo">
-          <div class="thumb-box">
-            <span class="tag-pill">메모패드</span>
-            <img src="image/item-3.jpg" alt="하루 한 줄 메모패드">
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="note">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">노트</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/note-3-1.jpg" alt="크림 아이보리 데일리 노트"></div>
+              <div class="slide"><img src="image/note-3-2.jpg" alt="크림 아이보리 노트 종이 질감"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
           </div>
-          <div class="item-title">하루 한 줄 메모패드 &amp; 행복 카드</div>
-          <div class="item-desc">부담 없이 매일 한 문장을 남기는 데일리 메모패드</div>
-          <div class="item-price">3,500원</div>
+          <div class="item-title">크림 아이보리 데일리 노트</div>
+          <div class="item-desc">눈이 편안한 미색 지류의 180도 펼침 노트</div>
+          <div class="item-price">8,200원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="note">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">노트</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/note-4-1.jpg" alt="모닝 페이지 그리드 노트"></div>
+              <div class="slide"><img src="image/note-4-2.jpg" alt="모닝 페이지 5mm 모눈 내지"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">모닝 페이지 그리드 노트</div>
+          <div class="item-desc">아침의 생각과 할 일을 가볍게 풀어내는 그리드 노트</div>
+          <div class="item-price">7,200원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="note">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">노트</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/note-5-1.jpg" alt="포켓 산책 기록 노트"></div>
+              <div class="slide"><img src="image/note-5-2.jpg" alt="포켓 노트 휴대 컷"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">포켓 산책 기록 노트</div>
+          <div class="item-desc">주머니나 작은 가방에 쏙 들어가는 미니 노트</div>
+          <div class="item-price">4,800원</div>
+        </a>
+
+        <!-- ================= 필기구 (5개) ================= -->
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="pen">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">필기구</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/pen-1-1.jpg" alt="클리어 클립 젤펜"></div>
+              <div class="slide"><img src="image/pen-1-2.jpg" alt="클리어 클립 젤펜 필기선"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">클리어 클립 젤펜 (0.5mm)</div>
+          <div class="item-desc">투명 바디와 부드러운 잉크 흐름이 돋보이는 펜</div>
+          <div class="item-price">2,800원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="pen">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">필기구</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/pen-2-1.jpg" alt="테라코타 포인트 볼펜"></div>
+              <div class="slide"><img src="image/pen-2-2.jpg" alt="테라코타 볼펜 디테일"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">테라코타 캡 볼펜</div>
+          <div class="item-desc">차분한 레드 브라운 포인트가 있는 데일리 볼펜</div>
+          <div class="item-price">3,200원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="pen">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">필기구</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/pen-3-1.jpg" alt="우드 톤 샤프펜슬"></div>
+              <div class="slide"><img src="image/pen-3-2.jpg" alt="우드 톤 샤프 그립"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">웜우드 샤프펜슬 (0.5mm)</div>
+          <div class="item-desc">오래 쥐어도 손목이 편안한 균형 잡힌 샤프</div>
+          <div class="item-price">5,400원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="pen">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">필기구</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/pen-4-1.jpg" alt="마일드 형광펜 3종"></div>
+              <div class="slide"><img src="image/pen-4-2.jpg" alt="마일드 형광펜 발색"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">소프트 톤 하이라이터 3종</div>
+          <div class="item-desc">노트와 회고 문장을 은은하게 강조하는 컬러</div>
+          <div class="item-price">4,500원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="pen">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">필기구</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/pen-5-1.jpg" alt="파인라이너 드로잉펜"></div>
+              <div class="slide"><img src="image/pen-5-2.jpg" alt="파인라이너 스케치"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">세밀 드로잉 파인라이너 (0.2mm)</div>
+          <div class="item-desc">작은 글씨와 간단한 라인 일러스트용 펜</div>
+          <div class="item-price">3,000원</div>
+        </a>
+
+        <!-- ================= 스티커 (5개) ================= -->
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="sticker">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">스티커</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/sticker-1-1.jpg" alt="토마토 마스킹테이프"></div>
+              <div class="slide"><img src="image/sticker-1-2.jpg" alt="토마토 마스킹테이프 부착 컷"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">햇살 토마토 마스킹테이프</div>
+          <div class="item-desc">노트 표지와 페이지 포인트에 좋은 패턴 테이프</div>
+          <div class="item-price">3,600원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="sticker">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">스티커</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/sticker-2-1.jpg" alt="행복 기록 라벨 스티커"></div>
+              <div class="slide"><img src="image/sticker-2-2.jpg" alt="라벨 스티커 활용"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">행복 기록 인덱스 라벨 스티커</div>
+          <div class="item-desc">주간·월간 섹션을 깔끔하게 나누는 라벨 스티커</div>
+          <div class="item-price">2,400원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="sticker">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">스티커</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/sticker-3-1.jpg" alt="일상 오브제 칼선 스티커"></div>
+              <div class="slide"><img src="image/sticker-3-2.jpg" alt="일상 오브제 스티커 다꾸"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">책상 위 오브제 칼선 스티커</div>
+          <div class="item-desc">컵, 책, 식물 등 따뜻한 소품 일러스트 스티커</div>
+          <div class="item-price">2,900원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="sticker">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">스티커</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/sticker-4-1.jpg" alt="무드 컬러 도트 스티커"></div>
+              <div class="slide"><img src="image/sticker-4-2.jpg" alt="도트 스티커 체크리스트"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">감정·루틴 컬러 도트 스티커</div>
+          <div class="item-desc">오늘의 기분이나 챌린지 달성 표시용 도트</div>
+          <div class="item-price">2,200원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="sticker">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">스티커</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/sticker-5-1.jpg" alt="영문 타이포 투명 스티커"></div>
+              <div class="slide"><img src="image/sticker-5-2.jpg" alt="투명 스티커 봉투 마감"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">모닝·회고 타이포 투명 스티커</div>
+          <div class="item-desc">짧은 문장과 날짜 포인트를 더하는 투명 스티커</div>
+          <div class="item-price">2,700원</div>
+        </a>
+
+        <!-- ================= 문구세트 (5개) ================= -->
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="set">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">문구세트</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/set-1-1.jpg" alt="햇살 기록 스타터 세트"></div>
+              <div class="slide"><img src="image/set-1-2.jpg" alt="햇살 기록 스타터 구성품"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">햇살 기록 스타터 문구세트</div>
+          <div class="item-desc">노트 + 마스킹테이프 + 펜 + 행복 카드 구성</div>
+          <div class="item-price">14,900원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="set">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">문구세트</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/set-2-1.jpg" alt="주간 회고 루틴 세트"></div>
+              <div class="slide"><img src="image/set-2-2.jpg" alt="주간 회고 세트 디테일"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">주간 회고 루틴 문구세트</div>
+          <div class="item-desc">한 주 기록 노트 + 라벨 스티커 + 하이라이터</div>
+          <div class="item-price">12,500원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="set">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">문구세트</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/set-3-1.jpg" alt="좋아하는 것 수집 패키지"></div>
+              <div class="slide"><img src="image/set-3-2.jpg" alt="수집 패키지 포장컷"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">좋아하는 것 수집 패키지</div>
+          <div class="item-desc">수집 노트 + 오브제 스티커 + 행복 리스트 카드</div>
+          <div class="item-price">11,800원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="set">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">문구세트</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/set-4-1.jpg" alt="로그북 챌린지 입문 세트"></div>
+              <div class="slide"><img src="image/set-4-2.jpg" alt="로그북 세트 구성"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">로그북 챌린지 입문 세트</div>
+          <div class="item-desc">데일리 메모패드 + 도트 스티커 + 젤펜 세트</div>
+          <div class="item-price">9,900원</div>
+        </a>
+
+        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="set">
+          <div class="thumb-box slider-box" data-index="0">
+            <span class="tag-pill">문구세트</span>
+            <div class="slides">
+              <div class="slide active"><img src="image/set-5-1.jpg" alt="선물용 감성 문구 기프트 세트"></div>
+              <div class="slide"><img src="image/set-5-2.jpg" alt="기프트 세트 포장"></div>
+            </div>
+            <button type="button" class="slide-btn prev" onclick="moveSlide(event, this, -1)" aria-label="이전 사진">‹</button>
+            <button type="button" class="slide-btn next" onclick="moveSlide(event, this, 1)" aria-label="다음 사진">›</button>
+            <div class="slide-dots">
+              <span class="dot active"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="item-title">선물용 감성 문구 기프트 세트</div>
+          <div class="item-desc">정성스러운 포장으로 마음을 전하는 구성</div>
+          <div class="item-price">16,500원</div>
         </a>
       </div>
     </section>
