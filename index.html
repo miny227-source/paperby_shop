@@ -368,7 +368,64 @@
       border-color: var(--text-main);
     }
 
-    /* 상품 3열 그리드 */
+    /* 상품 가로 슬라이드 */
+    .product-slider-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .product-track {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      width: 100%;
+      padding: 4px 2px 12px;
+    }
+
+    .product-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .product-track .item-card {
+      flex: 0 0 calc((100% - 48px) / 2.25);
+      min-width: calc((100% - 48px) / 2.25);
+      scroll-snap-align: start;
+    }
+
+    .slide-arrow {
+      position: absolute;
+      top: 38%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: rgba(255, 255, 255, 0.96);
+      color: var(--text-main);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(47, 42, 38, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .slide-arrow:hover {
+      border-color: var(--text-main);
+      background-color: #FFFFFF;
+    }
+
+    .slide-arrow.prev { left: 10px; }
+    .slide-arrow.next { right: 10px; }
+
+    /* 일반 3열 그리드 (기록 가이드용) */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -615,6 +672,10 @@
       .hero-left h1 {
         font-size: 27px;
       }
+      .product-track .item-card {
+        flex: 0 0 78%;
+        min-width: 78%;
+      }
       .grid-3 {
         grid-template-columns: repeat(2, 1fr);
         gap: 24px 14px;
@@ -707,13 +768,13 @@
     </div>
   </section>
 
-  <!-- 문구 컬렉션 & 기록 노트 -->
+  <!-- 문구 컬렉션 & 기록 노트 (가로 슬라이드) -->
   <div class="section-band" id="collection">
     <section class="section">
       <div class="section-head">
         <span class="section-tag">CURATED ITEMS &amp; STATIONERY</span>
         <h2 class="serif">문구 컬렉션 · 기록 노트</h2>
-        <p>상품을 종류별로 둘러보고, 목적에 맞는 기록 노트를 골라보세요.</p>
+        <p>상품을 종류별로 둘러보고, 목적에 맞는 기록 노트를 좌우로 넘겨 골라보세요.</p>
       </div>
 
       <div class="filter-tabs">
@@ -723,36 +784,42 @@
         <button class="filter-btn" data-filter="digital" onclick="filterItems('digital')">디지털·소품</button>
       </div>
 
-      <div class="grid-3" id="productGrid">
-        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="note">
-          <div class="thumb-box">
-            <span class="tag-pill">기록 노트</span>
-            <img src="image/item-1.jpg" alt="좋아하는 것 수집 노트">
-          </div>
-          <div class="item-title">좋아하는 것 수집 노트</div>
-          <div class="item-desc">취향과 행복한 순간을 차곡차곡 모으는 기록 노트</div>
-          <div class="item-price">7,800원</div>
-        </a>
+      <div class="product-slider-wrap">
+        <button type="button" class="slide-arrow prev" onclick="moveProductSlide(-1)" aria-label="이전 상품">‹</button>
 
-        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="note">
-          <div class="thumb-box">
-            <span class="tag-pill">기록 노트</span>
-            <img src="image/item-2.jpg" alt="한 주 기록 노트">
-          </div>
-          <div class="item-title">한 주 기록 노트 (Weekly Log)</div>
-          <div class="item-desc">일주일의 목표와 회고를 한눈에 정리하는 주간 노트</div>
-          <div class="item-price">6,500원</div>
-        </a>
+        <div class="product-track" id="productGrid">
+          <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="note">
+            <div class="thumb-box">
+              <span class="tag-pill">기록 노트</span>
+              <img src="image/item-1.jpg" alt="좋아하는 것 수집 노트">
+            </div>
+            <div class="item-title">좋아하는 것 수집 노트</div>
+            <div class="item-desc">취향과 행복한 순간을 차곡차곡 모으는 기록 노트</div>
+            <div class="item-price">7,800원</div>
+          </a>
 
-        <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="memo">
-          <div class="thumb-box">
-            <span class="tag-pill">메모패드</span>
-            <img src="image/item-3.jpg" alt="하루 한 줄 메모패드">
-          </div>
-          <div class="item-title">하루 한 줄 메모패드 &amp; 행복 카드</div>
-          <div class="item-desc">부담 없이 매일 한 문장을 남기는 데일리 메모패드</div>
-          <div class="item-price">3,500원</div>
-        </a>
+          <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="note">
+            <div class="thumb-box">
+              <span class="tag-pill">기록 노트</span>
+              <img src="image/item-2.jpg" alt="한 주 기록 노트">
+            </div>
+            <div class="item-title">한 주 기록 노트 (Weekly Log)</div>
+            <div class="item-desc">일주일의 목표와 회고를 한눈에 정리하는 주간 노트</div>
+            <div class="item-price">6,500원</div>
+          </a>
+
+          <a href="https://www.instagram.com/paperby.__?hvrq=MXc4OXVvdDhsZ2gzMQ==" target="_blank" class="item-card" data-category="memo">
+            <div class="thumb-box">
+              <span class="tag-pill">메모패드</span>
+              <img src="image/item-3.jpg" alt="하루 한 줄 메모패드">
+            </div>
+            <div class="item-title">하루 한 줄 메모패드 &amp; 행복 카드</div>
+            <div class="item-desc">부담 없이 매일 한 문장을 남기는 데일리 메모패드</div>
+            <div class="item-price">3,500원</div>
+          </a>
+        </div>
+
+        <button type="button" class="slide-arrow next" onclick="moveProductSlide(1)" aria-label="다음 상품">›</button>
       </div>
     </section>
   </div>
@@ -870,6 +937,14 @@
   </footer>
 
   <script>
+    function moveProductSlide(direction) {
+      const track = document.getElementById('productGrid');
+      if (!track) return;
+      const visibleCard = track.querySelector('.item-card:not([style*="display: none"])');
+      const step = visibleCard ? (visibleCard.offsetWidth + 24) : 340;
+      track.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
+
     function filterItems(category) {
       const cards = document.querySelectorAll('#productGrid .item-card');
       const buttons = document.querySelectorAll('.filter-btn');
@@ -885,6 +960,9 @@
           card.style.display = 'none';
         }
       });
+
+      const track = document.getElementById('productGrid');
+      if (track) track.scrollLeft = 0;
     }
   </script>
 
