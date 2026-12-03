@@ -777,14 +777,13 @@
         <p>상품을 종류별로 둘러보고, 목적에 맞는 기록 노트를 좌우로 넘겨 골라보세요.</p>
       </div>
 
-      <div class="filter-tabs">
-        <button class="filter-btn active" data-filter="all" onclick="filterItems('all')">전체 보기</button>
-        <button class="filter-btn" data-filter="note" onclick="filterItems('note')">노트</button>
-        <button class="filter-btn" data-filter="memo" onclick="filterItems('memo')">필기구</button>
-        <button class="filter-btn" data-filter="sticker" onclick="filterItems('sticker')">스티커</button>
-        <button class="filter-btn" data-filter="set" onclick="filterItems('set')">문구세트</button>
-
-      </div>
+     <div class="filter-tabs">
+  <button type="button" class="filter-btn active" data-filter="all" onclick="filterItems('all')">전체 보기</button>
+  <button type="button" class="filter-btn" data-filter="note" onclick="filterItems('note')">노트</button>
+  <button type="button" class="filter-btn" data-filter="pen" onclick="filterItems('pen')">필기구</button>
+  <button type="button" class="filter-btn" data-filter="sticker" onclick="filterItems('sticker')">스티커</button>
+  <button type="button" class="filter-btn" data-filter="set" onclick="filterItems('set')">문구세트</button>
+</div>
 
       <div class="product-slider-wrap">
         <button type="button" class="slide-arrow prev" onclick="moveProductSlide(-1)" aria-label="이전 상품">‹</button>
