@@ -8,19 +8,12 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet" />
   <style>
-    @font-face {
+@font-face {
       font-family: 'Pretendard Bold';
-      src: url('fonts/Pretendard-Bold.woff2') format('woff2'),
+      src: url('fonts/Pretendard-Bold.woff') format('woff'),
+           url('fonts/Pretendard-Bold.woff2') format('woff2'),
            url('fonts/Pretendard-Bold.ttf') format('truetype');
       font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: 'BM Kkubulim';
-      src: url('fonts/bm-kkubulim.ttf') format('truetype');
-      font-weight: 400;
       font-style: normal;
       font-display: swap;
     }
@@ -46,14 +39,16 @@
       scroll-behavior: smooth;
     }
 
+    /* 기본 작은 글씨: Pretendard */
     body {
       background-color: var(--bg-main);
       color: var(--text-main);
-      font-family: 'BM Kkubulim', 'Pretendard', sans-serif;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.7;
       word-break: keep-all;
     }
 
+    /* 큰 글씨(제목·로고·헤딩): Pretendard Bold */
     .serif,
     .brand-logo,
     .hero-left h1,
@@ -68,9 +63,10 @@
       font-weight: 700;
     }
 
+    /* 푸터·무드카드 하단 등 작은 글씨는 일반 Pretendard */
     .mood-footer,
     footer p.serif {
-      font-family: 'BM Kkubulim', 'Pretendard', sans-serif;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 400;
     }
 
