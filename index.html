@@ -25,7 +25,52 @@
       font-style: normal;
       font-display: swap;
     }
+<style>
+  @font-face {
+    font-family: 'Pretendard Bold';
+    src: url('fonts/Pretendard-Bold.woff2') format('woff2'),
+         url('fonts/Pretendard-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
 
+  @font-face {
+    font-family: 'BM Kkubulim';
+    src: url('fonts/bm-kkubulim.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'BM Kkubulim', 'Pretendard', sans-serif;
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+
+  .serif,
+  .brand-logo,
+  .hero-left h1,
+  .section-head h2,
+  .mood-card .en-title,
+  .journey-step h3,
+  .guide-card h3,
+  .feature-box h3,
+  .story-card h4,
+  .collab-card h3 {
+    font-family: 'Pretendard Bold', 'Pretendard', sans-serif;
+    font-weight: 700;
+  }
+
+  .mood-footer,
+  footer p.serif {
+    font-family: 'BM Kkubulim', 'Pretendard', sans-serif;
+    font-weight: 400;
+  }
+</style>
     :root {
       --bg-main: #FAF7F2;
       --bg-sub: #F2ECE3;
